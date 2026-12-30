@@ -1,0 +1,9 @@
+# Illustrative template only. Not a production deployment.
+services:
+  example:
+    image: nginx:stable
+    container_name: example-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    # Add persistent volumes and networks only after reviewing your needs.

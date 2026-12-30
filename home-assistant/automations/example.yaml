@@ -1,0 +1,18 @@
+# Generic example only. Replace entity IDs with your own.
+# Review and test in Home Assistant before enabling.
+- id: example_notify_when_entity_unavailable
+  alias: "Example - notify when an entity is unavailable"
+  description: "Illustrative automation; requires a configured notification service."
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.example_device
+      to: "unavailable"
+      for:
+        minutes: 5
+  conditions: []
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Device unavailable"
+        message: "An example device has been unavailable for five minutes."
+  mode: single
